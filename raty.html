@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursy komputerowe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="baner">
+            <h1>Kursy Komputerowe</h1>
+        </div>
+    </header>
+    
+    <nav>
+        <a href="index.html">Strona główna</a>
+        <a href="raty.html">Koszt rat</a>
+        <a href="https://moje-szkolenia.pl/">Nasz partner</a>
+    </nav>
+    
+    <main>
+        <h3>Oblicz miesięczną ratę</h3>
+        
+        <form>
+            <div class="kontrolki">
+                <input type="checkbox" id="react" name="kursy" value="5000">
+                <label for="react">Kurs React.js</label>
+            </div>
+            
+            <div class="kontrolki">
+                <input type="checkbox" id="javascript" name="kursy" value="3000">
+                <label for="javascript">Kurs JavaScript</label>
+            </div>
+            
+            <div class="kontrolki">
+                <label for="liczbaRat">Liczba rat: </label>
+                <input type="number" id="liczbaRat" name="liczbaRat" min="1" max="24" value="10">
+            </div>
+            
+            <div class="kontrolki">
+                <select id="miasto" name="miasto">
+                    <option value="Warszawa">Warszawa</option>
+                    <option value="Katowice" selected>Katowice</option>
+                    <option value="Gdańsk">Gdańsk</option>
+                </select>
+            </div>
+            
+            <div class="kontrolki">
+                <button type="button" onclick="obliczRate()">Oblicz</button>
+            </div>
+        </form>
+        
+        <p id="wynik"></p>
+    </main>
+    
+    <footer>
+        <p>Autor strony: 0000000000</p>
+    </footer>
+
+    <script>
+        function obliczRate() {
+            const reactCheckbox = document.getElementById('react');
+            const javascriptCheckbox = document.getElementById('javascript');
+            const liczbaRat = parseInt(document.getElementById('liczbaRat').value);
+            const miasto = document.getElementById('miasto').value;
+            
+            let kwotaCalkowita = 0;
+            
+            if (reactCheckbox.checked) {
+                kwotaCalkowita += parseInt(reactCheckbox.value);
+            }
+            
+            if (javascriptCheckbox.checked) {
+                kwotaCalkowita += parseInt(javascriptCheckbox.value);
+            }
+            
+            const rata = Math.round(kwotaCalkowita / liczbaRat);
+            
+            const wynikElement = document.getElementById('wynik');
+            wynikElement.textContent = `Kurs odbędzie się w ${miasto}. Koszt całkowity: ${kwotaCalkowita} zł. Płacisz ${liczbaRat} rat po ${rata} zł`;
+        }
+    </script>
+</body>
+</html>

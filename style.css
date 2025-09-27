@@ -1,0 +1,100 @@
+* {
+    font-family: Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #EAEAEA;
+    margin: 0;
+    padding: 0;
+}
+
+nav, footer {
+    background-color: #625B5B;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    height: auto;
+}
+
+.baner {
+    width: 100%;
+    height: 150px;
+    background-image: url('klawiatura.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.baner h1 {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    z-index: 1;
+}
+
+.baner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 0;
+}
+
+ul {
+    margin-left: 40px;
+    list-style-type: circle;
+}
+
+nav a {
+    font-weight: bold;
+    background-color: #EAEAEA;
+    color: #625B5B;
+    padding: 10px;
+    margin: 50px;
+    border-radius: 20px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: #625B5B;
+    color: #EAEAEA;
+    border: 1px solid #EAEAEA;
+}
+
+table {
+    border: 1px dashed #625B5B;
+    width: 60%;
+    margin-left: 40px;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px dashed #625B5B;
+    padding: 8px;
+}
+
+th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.kontrolki {
+    margin: 5px;
+}
